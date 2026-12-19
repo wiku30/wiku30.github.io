@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zishuo Zhao's Homepage</title>
-    <base href="https://wiku30.xyz/">
     <link rel="icon" href="data:,">
     <style>
         :root {
@@ -107,7 +106,12 @@
             margin-bottom: 20px;
         }
 
-        .nav-links { margin-bottom: 10px; }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
         .nav-links a {
             text-decoration: none;
             color: var(--accent-color);
@@ -268,6 +272,7 @@
         
         <div class="nav-links">
             <a href="CV/ZishuoZhao-CV.pdf">[Curriculum Vitae]</a>
+            <a href="t-aimer/index.html">[T'AIMER Lab]</a>
         </div>
 
         <h3 class="section-title-alt">Contacts</h3>
@@ -306,7 +311,7 @@
 
             <details class="applicant-details">
                 <summary>Read before contacting me: requirements for PhD/RA applicants and collaborators</summary>
-                <div class="applicant-details-content">
+                <div class="applicant-details-content" id="before-contacting">
                     <p><strong>For prospective applicants of PhD/RA:</strong> The research of mechanism design for blockchain and decentralized AI is <a href="https://a16zcrypto.com/posts/article/8-reasons-why-blockchain-mechanism-design-is-hard/"><strong>[highly challenging]</strong></a>. It requires advanced <b>theoretical</b> background. <i>It is [X for AI] rather than [AI for X] so LLM won’t help you much, and you need theoretical knowledge to help LLM instead.</i></p>
 
                     <p><strong>Theoretical training</strong> in game theory, mechanism design, or optimization theory is a <strong>hard eligibility requirement</strong>, NOT a preferred qualification. <u>Empirical projects or experience (e.g., experience in <strong>LLM prompt engineering, quantitative trading, or presidency of the United States, etc.) CANNOT</strong> substitute for it.</u> Please apply only if you can demonstrate the required theoretical preparation.</p>
@@ -333,7 +338,7 @@
             <p>My research has won <strong>two Best Paper Awards</strong> at <em>NeurIPS Workshop on Decentralization and Trustworthy ML in Web3</em> and the <em>31st Annual LIDS Student Conference at MIT</em>. My work has also been published at the top-tier journal <strong>Operations Research</strong>.</p>
         </section>
 
-        <section>
+        <section id="publications">
             <h2>Research</h2>
             
             <div class="pub-item">

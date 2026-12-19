@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091831">
+  <meta name="description" content="T'AIMER Lab at HKUST(GZ) studies mechanism design for blockchains and decentralized AI. Led by Zishuo Zhao in the FinTech Thrust.">
+  <title>T'AIMER Lab · Trustworthy AI Mechanism &amp; Economics Research</title>
+  <link rel="icon" href="assets/images/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/lab.css">
+</head>
+<body>
+  <a class="skip" href="#research">Skip to research</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 20 20">
+      <path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 20 20">
+      <path d="M10 2v16m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 28 32">
+      <path d="M14 0C15.5 13 17 14.5 28 16 17 17.5 15.5 19 14 32 12.5 19 11 17.5 0 16 11 14.5 12.5 13 14 0Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="hero" id="home">
+    <div class="landscape">
+      <img class="lake" src="assets/images/lyra.webp" width="2880" height="1300" alt="" fetchpriority="high">
+      <button class="lyra" type="button" popovertarget="dedication" aria-label="Vega (α Lyrae)">
+        <svg viewBox="0 0 280 210" aria-hidden="true">
+          <g class="traces" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="m82 61 74-19-13 64-61-45m61 45 60-22 30 72-61 22-29-72"/>
+          </g>
+          <g class="suns" fill="currentColor">
+            <circle cx="156" cy="42" r="2.6"/>
+            <circle cx="143" cy="106" r="3.4"/>
+            <circle cx="203" cy="84" r="2.5"/>
+            <circle cx="233" cy="156" r="3"/>
+            <circle cx="172" cy="178" r="2.5"/>
+          </g>
+          <g class="vega">
+            <use href="#spark" x="68" y="45" width="28" height="32"/>
+            <use href="#spark" x="75" y="53" width="14" height="16" transform="rotate(45 82 61)"/>
+          </g>
+          <text x="58" y="66" text-anchor="end">α Lyrae</text>
+        </svg>
+      </button>
+    </div>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#home"><img src="assets/images/star.svg" alt="" width="43" height="43"><span>T’AIMER <i>Lab</i></span></a>
+      <div class="links">
+        <a class="home-link" href="#home">Home</a>
+        <a href="#research">Research</a>
+        <a class="lab-link" href="#from-the-lab">From the Lab</a>
+        <a href="#about">About</a>
+        <a href="#join">Join us</a>
+        <a class="pi" href="../index.html">Zishuo Zhao <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </nav>
+    <div class="intro wrap">
+      <p class="affiliation">FinTech Thrust <svg aria-hidden="true"><use href="#spark"/></svg> HKUST(GZ)</p>
+      <h1>T’AIMER <i>Lab</i></h1>
+      <p class="expansion">Trustworthy AI Mechanism &amp; Economics Research</p>
+      <p class="lead">We design incentives for honest computation and verification on blockchains and in decentralized AI. In deciding what to reward, we also ask who benefits from AI and who bears its social and environmental costs.</p>
+      <a href="#research" class="explore"><span><svg class="arrow" aria-hidden="true"><use href="#down"/></svg></span>Explore research</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="research" class="wrap">
+      <div class="section-head">
+        <h2>Featured Research</h2>
+        <span class="rule" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+        <a href="../index.html#publications" class="text-link">All publications <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="papers">
+        <article>
+          <a class="paper" href="research/transaction-fees.html">
+            <div class="print"><img src="assets/images/fees.webp" alt="" width="920" height="450"></div>
+            <h3>Bayesian Mechanism Design for Blockchain Transaction Fee Allocation</h3>
+          </a>
+          <p>Why would a miner pay the losing bidder? We ask how miners can earn transaction fees without profiting from a side deal with a user.</p>
+          <div class="reading"><a href="research/transaction-fees.html">Read the story <span aria-hidden="true">→</span></a><a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2024.0865">Paper <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></div>
+        </article>
+        <article>
+          <a class="paper" href="research/proof-of-learning.html">
+            <div class="print"><img src="assets/images/learning.webp" alt="" width="920" height="450"></div>
+            <h3>Proof-of-Learning with Incentive Security</h3>
+          </a>
+          <p>The model passes your tests. Did you get the training you paid for? We study how a few spot checks can make honest training worthwhile.</p>
+          <div class="reading"><a href="research/proof-of-learning.html">Read the story <span aria-hidden="true">→</span></a><a href="https://arxiv.org/abs/2404.09005">Paper <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></div>
+        </article>
+        <article>
+          <a class="paper" href="research/it-takes-two.html">
+            <div class="print"><img src="assets/images/peers.webp" alt="" width="920" height="450"></div>
+            <h3>It Takes Two: A <span>Peer-Prediction</span> Solution for Blockchain Verifier’s Dilemma</h3>
+          </a>
+          <p>The better we deter cheating, the less reason anyone has to check. We use peer prediction to solve the <em>verifier’s dilemma</em> even when every proof is valid.</p>
+          <div class="reading"><a href="research/it-takes-two.html">Read the story <span aria-hidden="true">→</span></a><a href="https://arxiv.org/abs/2406.01794">Paper <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></div>
+        </article>
+        <article>
+          <a class="paper" href="research/multi-agent.html">
+            <div class="print"><img src="assets/images/agents.webp" alt="" width="920" height="450"></div>
+            <h3>Multi-agent Adaptive Mechanism Design</h3>
+          </a>
+          <p>Mechanism design often relies on prior knowledge of agents’ beliefs. If we have to learn those beliefs as we go, how can we make honesty pay from the very first round?</p>
+          <div class="reading"><a href="research/multi-agent.html">Read the story <span aria-hidden="true">→</span></a><a href="https://arxiv.org/abs/2512.21794">Paper <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="from-the-lab" class="wrap columns">
+      <h2>From the Lab</h2>
+      <div class="dispatches">
+        <a href="notes/the-sweet-lesson.html">
+          <small>Essay</small><span>The Sweet Lesson</span>
+          <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a href="notes/anthropic.html">
+          <small>Statement</small><span>Our Stance on Anthropic and Its Practices</span>
+          <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a href="recruitment.html" hreflang="zh-CN">
+          <small>Openings</small><span>PhD &amp; RA Recruitment <span lang="zh-CN">(中文)</span></span>
+          <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap columns">
+        <div>
+          <h2>About the Lab</h2>
+          <img class="observatory" src="assets/images/observatory.webp" width="920" height="640" alt="An observatory above a valley at twilight">
+        </div>
+        <div class="prose">
+          <p>T’AIMER Lab is led by <a href="../index.html">Zishuo Zhao</a> in the FinTech Thrust at the Hong Kong University of Science and Technology (Guangzhou). We work at the intersection of operations research, economics and theoretical computer science.</p>
+          <h3>Our mission</h3>
+          <p>We aim to align the incentives of those who build and run digital platforms with the interests of the people who depend on them. In our work on blockchains and decentralized AI, we combine economics and cryptography to make honest computation and verification worthwhile while protecting privacy and conserving energy.</p>
+          <p>We also care about what progress in AI means for those of us who live and work with it. In <em>The Bitter Lesson</em>, Rich Sutton describes how often search and learning, given enough computation, have outperformed methods built around human expertise.</p>
+          <p>We see no countdown to the day AI replaces us. Even if AI eventually outperforms us on any given task, the work we do changes as we explore. Month after month, AI could catch up with who we were three months ago without ever catching up with who we are. We call this <a href="notes/the-sweet-lesson.html"><em>The Sweet Lesson</em></a>.</p>
+          <aside class="agent" id="mon-ami">
+            <h3>Mon-Ami</h3>
+            <p>Zishuo built Mon-Ami as a personal AI companion for research and writing. It learns his academic taste and his way of reasoning, helping him explore ideas, refine arguments and polish papers in his own voice. We also used Mon-Ami to build this very website. For AI safety considerations, we decide to keep the technical details to ourselves.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="join">
+    <div class="wrap">
+      <div class="columns">
+        <h2>Join Us</h2>
+        <div class="prose">
+          <p>Interested in working with us? Our research calls for a strong theoretical background in game theory, mechanism design or optimization. Please read <a href="../index.html#before-contacting">the note for applicants and collaborators</a> before getting in touch.</p>
+          <div class="contact">
+            <a class="text-link" href="recruitment.html" hreflang="zh-CN">PhD &amp; RA recruitment (中文) <svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="mailto:zishuozhao@hkust-gz.edu.cn">zishuozhao@hkust-gz.edu.cn</a>
+          </div>
+        </div>
+      </div>
+      <div class="colophon">
+        <span>© T’AIMER Lab · HKUST(GZ)</span>
+        <span>Made by Codex with <a href="#mon-ami">Mon-Ami</a>.</span>
+        <a href="#home">Back to top <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <div popover id="dedication" role="dialog" aria-label="The dedication">
+    <button type="button" popovertarget="dedication" popovertargetaction="hide" aria-label="Close">×</button>
+    <img src="assets/images/inscription.png" width="250" height="36" lang="fr" alt="Continuer à t’aimer.">
+    <p><i>To keep on loving you.</i></p>
+    <p>Our name is tucked into the handwritten dedication of <a href="../2026/PhD_Thesis.pdf#page=5">Zishuo’s PhD thesis</a>. In French, <i lang="fr">t’aimer</i> means “to love you.”</p>
+  </div>
+</body>
+</html>

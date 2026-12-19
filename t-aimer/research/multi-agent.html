@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091831">
+  <meta name="description" content="A cat, a tiger and the cost of learning how to reward honest reports. A research note on Multi-agent Adaptive Mechanism Design.">
+  <title>How much is a second opinion worth? · T'AIMER Lab</title>
+  <link rel="icon" href="../assets/images/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <link rel="stylesheet" href="../assets/css/story.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html"><img src="../assets/images/star.svg" alt="" width="43" height="43"><span>T’AIMER <i>Lab</i></span></a>
+      <a href="../index.html#research"><span aria-hidden="true">←</span> Featured Research</a>
+    </nav>
+  </header>
+  <main>
+    <article class="story">
+      <header class="story-title">
+        <p>Research Notes <span aria-hidden="true">✦</span> 04</p>
+        <h1>How much is a second opinion worth?</h1>
+        <a href="https://arxiv.org/abs/2512.21794">Read the paper <span aria-hidden="true">↗</span></a>
+        <img src="../assets/images/agents.webp" width="920" height="450" alt="A cat and a tiger looking up at the same constellation">
+      </header>
+      <div class="essay">
+        <p>Half the photographs in your collection show house cats. The other half show tigers. You hire Alice and Bob to label them. They can inspect each photograph before answering. All you see are their answers.</p>
+        <p>In <a href="it-takes-two.html">It Takes Two</a>, we asked how to reward Alice for looking when we can only compare her answer with Bob’s. The payment depends on how well Alice can predict Bob’s answer once she looks.</p>
+        <p>But how would you know that on their first day?</p>
+        <h2>The price of a bad estimate</h2>
+        <p>Suppose looking at a photograph costs each person 0.10. You think each can identify either animal correctly 90% of the time. Given the animal, their mistakes are independent. If both look and report what they see, they agree when both are right or both are wrong. That happens 82% of the time.</p>
+        <p>Pay each of them 5/32 for agreement and charge each the same amount for disagreement. The expected payment is (0.82 − 0.18) × 5/32 = 0.10. You have just covered the cost of looking.</p>
+        <details>
+          <summary>What if each is only 80% accurate?</summary>
+          <p>Now they agree only 68% of the time. Each earns 0.05625 in expectation before paying 0.10 to look. If Bob still looks and reports honestly, Alice can do better by guessing. She breaks even without ever opening the photograph.</p>
+          <div id="experiment" hidden>
+            <label for="accuracy">Accuracy of each observer <strong id="percentage">80%</strong></label>
+            <input type="range" id="accuracy" min="50" max="100" value="80" step="1">
+            <output for="accuracy" id="payoff">
+              <span>Agreement <b id="agreement"></b></span>
+              <span>Net payoff from looking <b id="net"></b></span>
+              <span>Net payoff from guessing <b>0</b></span>
+            </output>
+          </div>
+        </details>
+        <p>We might hope to correct our estimate by watching how often Alice and Bob agree. But if Alice has stopped looking, what exactly are we estimating?</p>
+        <h2>Learning from the people we pay</h2>
+        <p>Our Distributionally Robust Adaptive Mechanism starts by paying an expert to establish the true labels for an initial set of photographs. We can check the early reports against those labels and learn how the observers’ answers relate to one another.</p>
+        <p>We then switch to peer reports. At each update, we choose payments that make honest reporting worthwhile across a range of plausible beliefs about a peer’s answer. As evidence accumulates, that range shrinks. We can afford to be less generous.</p>
+        <p>How much extra do we pay compared with someone who knew the observers’ beliefs all along? Under the paper’s assumptions, the cumulative excess in expected payments grows at most on the order of <i>N</i>√<i>T</i>, up to logarithmic factors, for <i>N</i> agents over <i>T</i> rounds. In the worst case, no feasible mechanism improves on this rate beyond logarithmic factors.</p>
+        <p>The guarantee assumes stable observation patterns and people who maximize their expected payoff in the current round. With high probability, looking and reporting honestly remains a best response to honest peers throughout. What if Alice realizes that what she says today can change what you pay her tomorrow?</p>
+        <aside class="citation">
+          <h2>Original paper</h2>
+          <a href="https://arxiv.org/abs/2512.21794">Multi-agent Adaptive Mechanism Design <span aria-hidden="true">↗</span></a>
+          <p>Qiushi Han, David Simchi-Levi, Renfei Tan and Zishuo Zhao</p>
+          <p>arXiv · 2512.21794</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="next">
+    <div class="essay">
+      <p>Next story</p>
+      <a href="transaction-fees.html">Why would a miner pay the losing bidder? <span aria-hidden="true">→</span></a>
+      <a href="../index.html#research">All featured research</a>
+    </div>
+  </footer>
+  <script>
+    const accuracy = document.querySelector('#accuracy');
+    function showPayoff() {
+      const p = accuracy.valueAsNumber / 100;
+      const agreement = p ** 2 + (1 - p) ** 2;
+      const net = (2 * agreement - 1) * 5 / 32 - 0.10;
+      const sign = Math.abs(net) < 1e-9 ? '' : net < 0 ? '−' : '+';
+      document.querySelector('#percentage').textContent = accuracy.value + '%';
+      document.querySelector('#agreement').textContent = Number((100 * agreement).toFixed(2)) + '%';
+      document.querySelector('#net').textContent = sign + Number(Math.abs(net).toFixed(7));
+    }
+    accuracy.addEventListener('input', showPayoff);
+    showPayoff();
+    document.querySelector('#experiment').hidden = false;
+  </script>
+</body>
+</html>

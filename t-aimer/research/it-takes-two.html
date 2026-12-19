@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091831">
+  <meta name="description" content="The verifier’s dilemma, and how two observers can give each other a reason to check even when every proof is valid.">
+  <title>Who checks when nobody cheats? · T'AIMER Lab</title>
+  <link rel="icon" href="../assets/images/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <link rel="stylesheet" href="../assets/css/story.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html"><img src="../assets/images/star.svg" alt="" width="43" height="43"><span>T’AIMER <i>Lab</i></span></a>
+      <a href="../index.html#research"><span aria-hidden="true">←</span> Featured Research</a>
+    </nav>
+  </header>
+  <main>
+    <article class="story">
+      <header class="story-title">
+        <p>Research Notes <span aria-hidden="true">✦</span> 03</p>
+        <h1>Who checks when nobody cheats?</h1>
+        <a href="https://arxiv.org/abs/2406.01794">Read the paper <span aria-hidden="true">↗</span></a>
+        <img src="../assets/images/peers.webp" width="920" height="450" alt="">
+      </header>
+      <div class="essay">
+        <p>You are in charge of checking the next block. The reward for catching an invalid proof is generous. Unfortunately for you, the people who submit proofs have worked out that cheating is a terrible idea.</p>
+        <p>How much is that reward worth to you now?</p>
+        <p>If every proof is valid, you know what to report before doing any work. Approving the proof immediately saves the cost of checking it. But once everybody does that, what keeps the next person from cheating?</p>
+        <p>This is the <em>verifier’s dilemma</em>. The better a protocol gets at deterring dishonesty, the harder it can be to sustain the very scrutiny that makes dishonesty unprofitable.</p>
+        <h2>Two honest people can disagree</h2>
+        <p>Consider a proof of model training. As in <a href="proof-of-learning.html">Proof-of-Learning</a>, some stages carry harmless markers called flags. A flag tells you which of several permitted procedures the trainer followed. Finding one takes work. Suppose we want to reward that work without asking the trainer to reveal an answer key.</p>
+        <p>Suppose Alice and Bob are both asked to verify the same set of 100 training stages. All 100 are valid. Of these, 25 carry flag A, 25 carry flag B and the remaining 50 carry neither.</p>
+        <p>Each independently picks 50 of those 100 stages at random to check. Their samples can overlap, so some stages may be checked twice and others may go unchecked.</p>
+        <p>Take one of the stages Alice picked. Before she checks it, how likely is Bob to report flag A for that same stage?</p>
+        <details>
+          <summary>Compare Alice’s predictions before and after she finds A</summary>
+          <p>For Bob to report A, the stage must carry A (25 out of 100) and Bob must have picked it (50 out of 100). That gives ¼ × ½ = <strong>⅛</strong>. Once Alice finds A, only the second question remains. Did Bob pick this stage too? The probability is <strong>½</strong>.</p>
+        </details>
+        <p>If the stage falls outside Bob’s sample, he misses the flag even though both verifiers did exactly what we asked. What matters is that checking the stage makes Alice a better judge of what Bob is likely to report.</p>
+        <h2>Paying for information</h2>
+        <p>That is the idea behind <em>peer prediction</em>. Each verifier reports before seeing the other’s answer. We use a linear program to choose a payment for each pair of reports. With an honest peer and sufficiently informative observations, a verifier who checks and reports truthfully can earn more than the cost of checking in expectation. Guessing blindly or misreporting loses money on average.</p>
+        <p>With more verifiers, we average the pairwise scores. Limiting the influence of any one report lets us study how many malicious peers the incentives can tolerate.</p>
+        <p>We set out to give people a reason to look. How a blockchain should turn their observations into a final verdict is a separate question.</p>
+        <aside class="citation">
+          <h2>Original paper</h2>
+          <a href="https://arxiv.org/abs/2406.01794">It Takes Two: A Peer-Prediction Solution for Blockchain Verifier’s Dilemma <span aria-hidden="true">↗</span></a>
+          <p>Zishuo Zhao, Xi Chen and Yuan Zhou</p>
+          <p>arXiv · 2406.01794</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="next">
+    <div class="essay">
+      <p>Next story</p>
+      <a href="multi-agent.html">How much is a second opinion worth? <span aria-hidden="true">→</span></a>
+      <a href="../index.html#research">All featured research</a>
+    </div>
+  </footer>
+</body>
+</html>

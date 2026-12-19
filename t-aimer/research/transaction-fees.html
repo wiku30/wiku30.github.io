@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091831">
+  <meta name="description" content="A side deal between a miner and a losing bidder shows why it matters what users know when they bid.">
+  <title>Why would a miner pay the losing bidder? · T'AIMER Lab</title>
+  <link rel="icon" href="../assets/images/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <link rel="stylesheet" href="../assets/css/story.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html"><img src="../assets/images/star.svg" alt="" width="43" height="43"><span>T’AIMER <i>Lab</i></span></a>
+      <a href="../index.html#research"><span aria-hidden="true">←</span> Featured Research</a>
+    </nav>
+  </header>
+  <main>
+    <article class="story">
+      <header class="story-title">
+        <p>Research Notes <span aria-hidden="true">✦</span> 01</p>
+        <h1>Why would a miner pay the losing bidder?</h1>
+        <a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2024.0865">Read the paper <span aria-hidden="true">↗</span></a>
+        <img src="../assets/images/fees.webp" width="920" height="450" alt="">
+      </header>
+      <div class="essay">
+        <p>There is room for one more transaction in a block. Alice bids 10, Bob bids 6 and everyone else bids less. Under a second-price auction, Alice gets the slot and pays the miner 6.</p>
+        <p>Before the auction closes, the miner has a proposal for Bob. <i>Raise your bid to 9 and I’ll give you 1.</i></p>
+        <details>
+          <summary>Who gains from this deal?</summary>
+          <p>Alice still wins, but now pays 9. Bob still loses and pays nothing. He pockets 1 from the miner, who keeps 8 instead of 6. Together they gain 3, all at Alice’s expense.</p>
+        </details>
+        <p>The transaction that changes the price never even makes it into the block.</p>
+        <h2>What does Bob know?</h2>
+        <p>We would like users to bid truthfully, miners to earn revenue and a side deal like this one to be unprofitable. In the standard model, a result by <a href="https://arxiv.org/pdf/2111.03151#page=26" title="Foundations of Transaction Fee Mechanism Design, Theorem 4.7">Chung and Shi</a> rules out positive miner revenue if we require both protection against such collusion and a dominant strategy of bidding truthfully.</p>
+        <p>A dominant strategy asks a lot. Bidding 6 must be optimal for Bob, assuming that is his value, for <em>every</em> possible set of competing bids. But when Bob submits a sealed bid, how much does he know about Alice’s?</p>
+        <p>We ask instead that Bob maximize his expected payoff by bidding his value, given the distribution of the other users’ values and truthful bidding on their part. This is a Bayesian incentive guarantee. For Bob and the miner together, we keep a stronger test. Even if they saw all the other bids, changing Bob’s bid should never improve their combined payoff.</p>
+        <h2>One adjustment, two perspectives</h2>
+        <p>We start with a lottery. Higher bids give a transaction a better chance of inclusion. We set payments so that truthful bidding is a dominant strategy. For the moment, the miner earns zero.</p>
+        <p>Keeping the lottery fixed, we adjust the payments and give the miner revenue. For each bid Bob might submit, the adjustment to his expected payment averages to zero over the other bids. His incentives as an individual survive.</p>
+        <p>Now hold the other bids fixed. Whenever a change in Bob’s bid increases the miner’s revenue by one unit, it also raises the adjustment to Bob’s expected payment by one unit. Those changes cancel in their joint payoff.</p>
+        <p>With independent values drawn from the same bounded distribution and sufficiently many bidders per slot, the miner can earn a constant fraction of optimal revenue in expectation. Our protection covers a miner and one user changing that user’s bid.</p>
+        <p>What happens if Alice joins the conversation?</p>
+        <aside class="citation">
+          <h2>Original paper</h2>
+          <a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2024.0865">Bayesian Mechanism Design for Blockchain Transaction Fee Allocation <span aria-hidden="true">↗</span></a>
+          <p>Xi Chen, David Simchi-Levi, Zishuo Zhao and Yuan Zhou</p>
+          <p><i>Operations Research</i>, 73(4), 1944–1964, 2025 · <a href="https://arxiv.org/abs/2209.13099">Open preprint ↗</a></p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="next">
+    <div class="essay">
+      <p>Next story</p>
+      <a href="proof-of-learning.html">Did you get the training you paid for? <span aria-hidden="true">→</span></a>
+      <a href="../index.html#research">All featured research</a>
+    </div>
+  </footer>
+</body>
+</html>

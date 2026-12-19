@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091831">
+  <meta name="description" content="A good model can pass a test without telling you how it was trained. What can we learn from a handful of checkpoints?">
+  <title>Did you get the training you paid for? · T'AIMER Lab</title>
+  <link rel="icon" href="../assets/images/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <link rel="stylesheet" href="../assets/css/story.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html"><img src="../assets/images/star.svg" alt="" width="43" height="43"><span>T’AIMER <i>Lab</i></span></a>
+      <a href="../index.html#research"><span aria-hidden="true">←</span> Featured Research</a>
+    </nav>
+  </header>
+  <main>
+    <article class="story">
+      <header class="story-title">
+        <p>Research Notes <span aria-hidden="true">✦</span> 02</p>
+        <h1>Did you get the training you paid for?</h1>
+        <a href="https://arxiv.org/abs/2404.09005">Read the paper <span aria-hidden="true">↗</span></a>
+        <img src="../assets/images/learning.webp" width="920" height="450" alt="">
+      </header>
+      <div class="essay">
+        <p>Suppose you hire me to train a model. You specify the data, the initial weights and the training procedure. A week later, I send you a model that does beautifully on your test set.</p>
+        <p>Would you pay the invoice?</p>
+        <p>That depends on what you bought. If you wanted a model that passes the test, perhaps you have everything you need. If you paid for a particular training run, the test leaves a question unanswered. Did I actually do it?</p>
+        <h2>Checking a week’s work</h2>
+        <p>You could spend the next week repeating my work. But saving yourself that week of computation was presumably one reason you hired me.</p>
+        <p>In <em>Proof-of-Learning</em>, we divide training into stages. I save a checkpoint at each boundary and commit to the entire sequence before you choose what to inspect. You sample a few stages at random. For each one, you load the starting checkpoint, repeat the prescribed computation and compare your result with the next checkpoint.</p>
+        <details>
+          <summary>What if you check 50 out of 1,000 stages?</summary>
+          <p>Suppose exactly one stage would fail a replay. A uniform sample of 50 distinct stages catches it with probability 5%. That figure alone tells us very little about whether skipping the work pays. We also need to know how much I save, and what I stand to lose if you catch me.</p>
+        </details>
+        <p>By <em>incentive security</em>, we mean that a self-interested participant maximizes their expected payoff by following the protocol.</p>
+        <p>For the trainer, we require a strict advantage. Suppose you carry out the spot checks as prescribed. Even after accounting for the computation I could save, training honestly must give me a strictly higher expected payoff than any shortcut in our model.</p>
+        <p>In our model of competition for a block reward, the number of sampled stages need only grow logarithmically with the length of training. If the trainer also puts up a stake comparable to the reward, a constant number can suffice. Both results depend on the costs and rewards in the model.</p>
+        <h2>Something to find on an honest day</h2>
+        <p>Now imagine you hire someone to do the checking, too. If I always train honestly, your verifier can collect a fee for approving my work without ever turning on a GPU.</p>
+        <p>So we give the verifier a small discovery to make. At some stages I use one of two permitted alternative random seeds to draw training batches. These are <em>flags</em>. I commit to their locations and types in advance. A verifier who can tell you which kind appeared where can earn a reward even on a perfectly honest run.</p>
+        <p>There are now two people whose incentives matter. You hired me to train a model. What did you hire the verifier to find out?</p>
+        <aside class="citation">
+          <h2>Original paper</h2>
+          <a href="https://arxiv.org/abs/2404.09005">Proof-of-Learning with Incentive Security <span aria-hidden="true">↗</span></a>
+          <p>Zishuo Zhao, Zhixuan Fang, Xuechao Wang, Xi Chen, Hongxu Su, Haibo Xiao and Yuan Zhou</p>
+          <p>arXiv · 2404.09005</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="next">
+    <div class="essay">
+      <p>Next story</p>
+      <a href="it-takes-two.html">Who checks when nobody cheats? <span aria-hidden="true">→</span></a>
+      <a href="../index.html#research">All featured research</a>
+    </div>
+  </footer>
+</body>
+</html>

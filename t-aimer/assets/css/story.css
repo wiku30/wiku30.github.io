@@ -1,0 +1,91 @@
+.masthead { color: var(--cream); background: linear-gradient(90deg, transparent, #06132999), var(--night) url("../images/lyra.webp") center top/cover; }
+.masthead nav { border-bottom: none; }
+.masthead nav > a:last-child { color: var(--gold); font-size: .97rem; font-weight: 500; }
+.masthead nav > a:last-child:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+.story { display: block; padding-inline: 6vw; }
+.story-title { text-align: center; max-width: 920px; padding-top: clamp(2.5rem,5vw,5rem); margin: auto; }
+.story-title p, .citation h2, .next p {
+  font: 600 .76rem/1.5 "Segoe UI", system-ui, sans-serif;
+  color: var(--bronze);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.story-title p span { margin-inline: .5rem; }
+.story-title h1 {
+  font-size: clamp(2.6rem, 5.1vw, 4.6rem);
+  text-wrap: balance;
+  line-height: 1.04;
+  margin: .35em auto .36em;
+}
+.story-title a { color: var(--slate); font-weight: 500; }
+.story-title img {
+  width: 100%;
+  height: clamp(175px, 32vw, 330px);
+  margin: clamp(1.8rem, 3.2vw, 3rem) auto;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.essay { max-width: 680px; margin: auto; }
+.story .essay { font: clamp(1.15rem,1.65vw,1.32rem)/1.72 var(--serif); color: #24314b; }
+.story .essay > p { margin: 1em 0; text-wrap: pretty; }
+.story .essay > p:first-child::first-letter {
+  font-size: 3.4em;
+  line-height: .85;
+  color: var(--bronze);
+  float: left;
+  margin: .1em .08em 0 0;
+}
+.story .essay > h2 { font-size: 1.65em; margin-top: 1.65em; letter-spacing: -.03em; text-wrap: balance; }
+.story a { text-decoration: underline; text-decoration-color: #b5a181; text-underline-offset: .19em; }
+.story a:hover { color: var(--bronze); }
+.story details {
+  margin: 1.8rem 0;
+  border-block: 1px solid #d9cebb;
+  font: 1.04rem/1.7 "Segoe UI", system-ui, sans-serif;
+}
+.story summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; cursor: pointer; color: #77491f; font-weight: 600; }
+.story summary::-webkit-details-marker { display: none; }
+.story summary::after { content: "+"; font: 1.55rem/1 var(--serif); }
+.story details[open] summary::after { content: "−"; }
+.story details p { padding-bottom: 1.25rem; }
+#experiment { margin-bottom: 1.3rem; padding: 1rem 1.2rem; background: #ecefe9; border-radius: 4px; font-size: .96rem; }
+#experiment label, #payoff span { display: flex; justify-content: space-between; gap: 1rem; }
+#accuracy { display: block; width: 100%; margin: .75rem 0; accent-color: #14665f; cursor: pointer; }
+#payoff { display: grid; gap: .25rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
+#payoff b { font-weight: 600; }
+.reflection .quantifiers {
+  width: clamp(10.5rem, 19vw, 14.125rem);
+  height: auto;
+  margin: 0 auto 1.2rem;
+  border-radius: 0;
+}
+.reflection .inscription-link {
+  display: inline-block;
+  color: #805125;
+  font-size: clamp(.86rem, 1.2vw, 1rem);
+  text-underline-offset: .25em;
+  text-wrap: balance;
+}
+.reflection .inscription-link:hover { color: var(--ink); }
+.reflection .story-title img:last-child { margin-top: clamp(1.6rem, 2.6vw, 2.4rem); object-position: center 53%; }
+.reflection .essay, .letter .essay { padding-bottom: 3.4rem; }
+.reflection .essay > p:last-child { color: #744b24; font-style: italic; }
+.reflection .essay strong { color: var(--bronze); }
+.letter .essay { border-top: 1px solid #d9cebb; margin-top: clamp(2rem, 3vw, 3rem); padding-top: .9rem; }
+.citation { margin: 3rem 0 4rem; border-top: 1px solid #d9cebb; padding-top: 2rem; }
+.citation h2 { margin-bottom: .8rem; }
+.citation > a { display: inline-block; line-height: 1.42; margin-bottom: .7rem; text-wrap: balance; }
+.citation p { color: var(--slate); font: 1rem/1.65 "Segoe UI", system-ui, sans-serif; }
+.next { padding: 3.4rem 6vw; background-image: linear-gradient(#08152d66,#08152dc9),url("../images/lyra.webp"); }
+.next p { color: var(--gold); }
+.next a { display: block; width: fit-content; }
+.next p + a { font: clamp(1.65rem, 2.7vw, 2.25rem)/1.17 var(--serif); margin: .6em 0 1.2em; text-wrap: balance; }
+.next a:last-child { color: var(--gold); }
+.next a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+@media (max-width: 680px) {
+  .masthead nav > a:last-child { font-size: .84rem; }
+  .story .essay > p:first-child::first-letter { font-size: 3.1em; }
+  .story details, .citation p { font-size: .97rem; }
+}
