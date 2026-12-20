@@ -123,7 +123,7 @@ h1 i { letter-spacing: -.04em; font-size: .95em; }
 .reading a:first-child { color: #835120; }
 .reading a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .paper:hover { color: var(--bronze); }
-.papers article p, .agent p { color: var(--slate); font-size: 1.025rem; line-height: 1.64; text-wrap: pretty; }
+.papers article p { color: var(--slate); font-size: 1.025rem; line-height: 1.64; text-wrap: pretty; }
 @media (min-width: 851px) {
   .papers { row-gap: 0; }
   .papers article { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
@@ -179,17 +179,20 @@ h1 i { letter-spacing: -.04em; font-size: .95em; }
 .prose p a, #dedication a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .prose p a:hover { color: var(--bronze); }
 .prose > p + p { margin-top: 1em; }
-.agent { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: baseline; border-top: 1px solid #d3cdbc; padding-top: 1.9rem; margin-top: 2.2rem; }
-.agent h3 { font-style: italic; }
+
+/* Join Us */
 footer { background: linear-gradient(100deg,#07142a25,#07142a90 55%,#07142ad1),url("../images/lyra.webp") center top/cover var(--night); color: var(--cream); }
 footer .prose a, footer .prose a:hover { color: var(--gold); }
 .contact { display: flex; align-items: center; gap: 1rem 2.5rem; flex-wrap: wrap; font-size: 1rem; margin-top: 1.5em; }
-.contact a:hover, .colophon a:hover { text-decoration: underline; text-underline-offset: .28em; }
+.contact a:hover, .colophon :is(a,button):hover { text-decoration: underline; text-underline-offset: .28em; }
 .colophon, .colophon > a { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
-.colophon span a { color: var(--gold); }
+.colophon button { color: var(--gold); position: relative; }
+.colophon button::before { content: ""; position: absolute; inset: -.65rem -.2rem; }
 .colophon { border-top: 1px solid #fffae837; color: #d2d9e8; font-size: .9rem; padding-block: 1.65rem; }
 .colophon svg { transform: rotate(180deg); }
-#dedication {
+
+/* Vega and Mon-Ami */
+.lab-popover {
   position: fixed;
   color: var(--cream);
   background: linear-gradient(#09183168,#091831f5 65%), url("../images/lyra.webp") 41% 0 / auto 150% var(--night);
@@ -197,15 +200,19 @@ footer .prose a, footer .prose a:hover { color: var(--gold); }
   border-radius: 7px;
   margin: auto;
   width: min(90%, 29rem);
+  max-height: calc(100% - 2rem);
   padding: 3.7rem 2.4rem 2.6rem;
   text-align: center;
   text-wrap: pretty;
 }
-#dedication::backdrop { background: #030b1bbb; }
+.lab-popover::backdrop { background: #030b1bbb; }
+.lab-popover button { position: absolute; top: .3rem; right: .5rem; font-size: 1.6rem; width: 44px; height: 44px; }
+.lab-popover p { margin-top: 1.2rem; }
 #dedication img { margin-inline: auto; width: min(100%,250px); height: auto; }
-#dedication button { position: absolute; top: .3rem; right: .5rem; font-size: 1.6rem; width: 44px; height: 44px; }
-#dedication p { margin-top: 1.2rem; }
 #dedication p:first-of-type { color: var(--gold); font: italic 1.2rem var(--serif); margin: .6rem 0 2rem; }
+#mon-ami { width: min(90%, 32rem); padding-top: 2.6rem; }
+#mon-ami h2 { font-size: 2.25rem; font-style: italic; color: var(--gold); }
+#mon-ami p { text-align: left; }
 
 @media (min-width: 1800px) {
   .landscape { width: 1800px; margin: auto; mask-image: linear-gradient(to right,transparent,#000 10% 90%,transparent); }
@@ -218,7 +225,6 @@ footer .prose a, footer .prose a:hover { color: var(--gold); }
   .expansion { max-width: 55vw; }
   .links { font-size: .94rem; gap: 1.55rem; }
   .columns { grid-template-columns: 30% 1fr; }
-  .agent { grid-template-columns: 1fr; gap: .7rem; }
 }
 @media (max-width: 850px) {
   .pi, .home-link { display: none; }
@@ -277,7 +283,7 @@ footer .prose a, footer .prose a:hover { color: var(--gold); }
   .observatory { height: auto; max-height: 20rem; }
   .paper h3 { font-size: 1.5rem; margin: 1.1rem 0 .65rem; }
   .columns { padding-block: 3.2rem; gap: 1.25rem; }
-  .prose, .papers article p, .agent p { font-size: 1rem; }
+  .prose, .papers article p { font-size: 1rem; }
   .contact { gap: .8rem; }
   .colophon { font-size: .8rem; }
   footer { background-image: linear-gradient(#09183166,#091831ee),url("../images/lyra.webp"); background-position: 47% 0; }
@@ -289,7 +295,7 @@ footer .prose a, footer .prose a:hover { color: var(--gold); }
   .section-head { flex-wrap: wrap; }
   .section-head a { font-size: .8rem; }
   .lead { font-size: .94rem; }
-  #dedication { padding-inline: 1.2rem; }
+  .lab-popover { padding-inline: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

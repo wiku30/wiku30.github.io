@@ -139,10 +139,6 @@
           <p>We aim to align the incentives of those who build and run digital platforms with the interests of the people who depend on them. In our work on blockchains and decentralized AI, we combine economics and cryptography to make honest computation and verification worthwhile while protecting privacy and conserving energy.</p>
           <p>We also care about what progress in AI means for those of us who live and work with it. In <em>The Bitter Lesson</em>, Rich Sutton describes how often search and learning, given enough computation, have outperformed methods built around human expertise.</p>
           <p>We see no countdown to the day AI replaces us. Even if AI eventually outperforms us on any given task, the work we do changes as we explore. Month after month, AI could catch up with who we were three months ago without ever catching up with who we are. We call this <a href="notes/the-sweet-lesson.html"><em>The Sweet Lesson</em></a>.</p>
-          <aside class="agent" id="mon-ami">
-            <h3>Mon-Ami</h3>
-            <p>Zishuo built Mon-Ami as a personal AI companion for research and writing. It learns his academic taste and his way of reasoning, helping him explore ideas, refine arguments and polish papers in his own voice. We also used Mon-Ami to build this very website. For AI safety considerations, we decide to keep the technical details to ourselves.</p>
-          </aside>
         </div>
       </div>
     </section>
@@ -162,17 +158,24 @@
       </div>
       <div class="colophon">
         <span>© T’AIMER Lab · HKUST(GZ)</span>
-        <span>Made by Codex with <a href="#mon-ami">Mon-Ami</a>.</span>
+        <span>Made by Codex with <button type="button" popovertarget="mon-ami" aria-haspopup="dialog">Mon-Ami</button>.</span>
         <a href="#home">Back to top <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <div popover id="dedication" role="dialog" aria-label="The dedication">
+  <div popover class="lab-popover" id="dedication" role="dialog" aria-label="The dedication">
     <button type="button" popovertarget="dedication" popovertargetaction="hide" aria-label="Close">×</button>
     <img src="assets/images/inscription.png" width="250" height="36" lang="fr" alt="Continuer à t’aimer.">
     <p><i>To keep on loving you.</i></p>
     <p>Our name is tucked into the handwritten dedication of <a href="../2026/PhD_Thesis.pdf#page=5">Zishuo’s PhD thesis</a>. In French, <i lang="fr">t’aimer</i> means “to love you.”</p>
+  </div>
+
+  <div popover class="lab-popover" id="mon-ami" role="dialog" aria-labelledby="mon-ami-title">
+    <button type="button" popovertarget="mon-ami" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+    <h2 id="mon-ami-title">Mon-Ami</h2>
+    <p>Zishuo built Mon-Ami as a personal AI companion for research and writing. It learns his academic taste and his way of reasoning, helping him explore ideas, refine arguments and polish papers in his own voice.</p>
+    <p>We also used Mon-Ami to build this very website. For AI safety considerations, we decide to keep the technical details to ourselves.</p>
   </div>
 </body>
 </html>
