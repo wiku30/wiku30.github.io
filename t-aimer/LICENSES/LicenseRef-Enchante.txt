@@ -1,0 +1,19 @@
+Enchanté License
+
+You may use this work for any purpose, free of charge. You may copy,
+modify, publish, distribute, sublicense and sell it.
+
+The only condition is that you include a copy of this License
+whenever you use this work, in whole or in part, with or without
+changes.
+
+This License is a tribute to
+
+    The Limits of Multi-task Peer Prediction
+    Shuran Zheng, Fang-Yi Yu and Yiling Chen
+    https://arxiv.org/abs/2106.03176
+
+Avec ma joie.
+Enchanté.
+
+— wiku30

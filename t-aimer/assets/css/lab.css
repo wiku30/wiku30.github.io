@@ -190,9 +190,7 @@ footer .prose a, footer .prose a:hover { color: var(--gold); }
 .colophon button::before { content: ""; position: absolute; inset: -.65rem -.2rem; }
 .colophon { flex-wrap: wrap; border-top: 1px solid #fffae837; color: #d2d9e8; font-size: .9rem; padding-block: 1.65rem; }
 .colophon svg { transform: rotate(180deg); }
-.lab-licenses, .lab-licenses > div { display: flex; align-items: center; gap: .55rem; }
-.lab-licenses { flex-wrap: wrap; }
-.lab-licenses > a { color: var(--gold); }
+.lab-licenses { display: flex; align-items: center; gap: .55rem; }
 .lab-licenses a { display: flex; align-items: center; min-height: 1.75rem; }
 .lab-licenses small { font-size: .65rem; letter-spacing: .05em; }
 .lab-licenses img { max-width: 100%; height: auto; }
