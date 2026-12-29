@@ -53,7 +53,7 @@
             }
 
             /* 1. 顶部身份信息 */
-            .profile-name, .profile-title, .nav-links {
+            .profile-name, .profile-title, .nav-links, .license-badges {
                 order: 1;
             }
 
@@ -120,6 +120,18 @@
             padding: 5px 12px;
             border-radius: 5px;
             display: inline-block;
+        }
+
+        .license-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .license-badges a {
+            display: flex;
+            align-items: center;
+            min-height: 28px;
         }
 
         .section-title-alt {
@@ -273,6 +285,15 @@
         <div class="nav-links">
             <a href="CV/ZishuoZhao-CV.pdf">[Curriculum Vitae]</a>
             <a href="t-aimer/index.html">[T'AIMER Lab]</a>
+        </div>
+
+        <div class="license-badges">
+            <a href="t-aimer/LICENSES/LicenseRef-MITNC-1.0.txt" title="MITNC-1.0 · No Claude">
+                <img src="t-aimer/assets/images/mitnc-1.0.svg" width="120" height="20" alt="License: MITNC-1.0 (No Claude)">
+            </a>
+            <a href="t-aimer/LICENSES/LicenseRef-MITNC-1.1.txt" title="MITNC-1.1 · No Capture">
+                <img src="t-aimer/assets/images/mitnc-1.1.svg" width="120" height="20" alt="License: MITNC-1.1 (No Capture)">
+            </a>
         </div>
 
         <h3 class="section-title-alt">Contacts</h3>
